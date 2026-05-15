@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#0a1628;display:flex;align-items:center;justify-content:center;flex-direction:column}
+a{display:flex;flex-direction:column;align-items:center;justify-content:center;
+width:75vw;height:75vw;max-width:280px;max-height:280px;
+background:#25d366;border-radius:50%;color:#fff;text-decoration:none;
+font-family:-apple-system,sans-serif;
+animation:pulse 1.2s ease-in-out infinite;}
+@keyframes pulse{
+0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}
+50%{box-shadow:0 0 0 30px rgba(37,211,102,0)}}
+.ic{font-size:64px;margin-bottom:8px}
+.num{font-size:17px;font-weight:700;letter-spacing:1px}
+.lbl{font-size:13px;opacity:.8;margin-top:6px}
+</style>
+</head>
+<body>
+<script>
+try{window.Telegram.WebApp.ready();window.Telegram.WebApp.expand();}catch(e){}
+var p=new URLSearchParams(window.location.search).get('p');
+if(p){window.location.href='tel:+'+p;}
+</script>
+<a id="btn" href="#">
+  <span class="ic">📞</span>
+  <span class="num" id="num">...</span>
+  <span class="lbl">ПОЗВОНИТЬ</span>
+</a>
+<script>
+if(p){
+  document.getElementById('num').textContent='+'+p;
+  document.getElementById('btn').href='tel:+'+p;
+}
+</script>
+</body>
+</html>
